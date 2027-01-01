@@ -4,7 +4,7 @@ Ansible playbook for a **personal Debian server** in Iran: domestic APT mirrors 
 
 Designed for **international connectivity dying** while **domestic mirrors** stay up.
 
-**Config (categorized):** [inventory/group_vars/all/README.md](inventory/group_vars/all/README.md) · [docs/CONFIG.fa.md](docs/CONFIG.fa.md) · Version: `VERSION` (release: `./scripts/release.sh patch`)
+**Start here:** [docs/START.fa.md](docs/START.fa.md) · [CONFIG](docs/CONFIG.fa.md) · [Vault](docs/VAULT.fa.md) · Version: `VERSION` (`./scripts/release.sh patch`)
 
 ## Quick start (on the server)
 
