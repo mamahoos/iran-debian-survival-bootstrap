@@ -1,0 +1,19 @@
+---
+- name: Set system hostname
+  when: system_hostname | default('') | trim | length > 0
+  ansible.builtin.hostname:
+    name: "{{ system_hostname_fqdn | default(system_hostname) }}"
+
+- name: Ensure hostname short name in /etc/hosts
+  when: system_hostname | default('') | trim | length > 0
+  ansible.builtin.lineinfile:
+    path: /etc/hosts
+    regexp: '^127\.0\.1\.1\s+'
+    line: >-
+      127.0.1.1 {{ system_hostname }}{% if system_hostname_fqdn | default('') | trim | length > 0 %}
+      {{ system_hostname_fqdn }}{% endif %}
+    insertafter: '^127\.0\.0\.1\s+'
+    create: true
+    owner: root
+    group: root
+    mode: "0644"
