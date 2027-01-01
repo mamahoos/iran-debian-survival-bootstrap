@@ -1,4 +1,4 @@
-.PHONY: syntax lint collections converge-local
+.PHONY: syntax lint collections converge-local verify
 
 collections:
 	ansible-galaxy collection install -r requirements.yml -p ./collections
@@ -11,3 +11,6 @@ lint:
 
 converge-local:
 	ANSIBLE_COLLECTIONS_PATHS=./collections ansible-playbook playbooks/site.yml --limit local
+
+verify:
+	ANSIBLE_COLLECTIONS_PATHS=./collections ansible-playbook playbooks/verify.yml --limit local
