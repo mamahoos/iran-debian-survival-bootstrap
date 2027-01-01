@@ -34,25 +34,10 @@
     group: root
     mode: "0644"
 
-- name: Configure fail2ban sshd jail
-  when: fail2ban_enable_sshd | bool
-  ansible.builtin.copy:
-    dest: /etc/fail2ban/jail.d/ansible-sshd.local
+- name: Limit unattended-upgrades to security pocket
+  ansible.builtin.template:
+    src: 50unattended-upgrades.j2
+    dest: /etc/apt/apt.conf.d/50unattended-upgrades
     owner: root
     group: root
     mode: "0644"
-    content: |
-      [sshd]
-      enabled = true
-      port = {{ ssh_port }}
-      maxretry = 3
-      bantime = 1h
-      findtime = 10m
-  notify: Restart fail2ban
-
-- name: Enable fail2ban
-  when: fail2ban_enable_sshd | bool
-  ansible.builtin.systemd:
-    name: fail2ban
-    enabled: true
-    state: started

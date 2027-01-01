@@ -1,0 +1,28 @@
+# {{ ansible_managed }}
+[DEFAULT]
+bantime  = {{ fail2ban_bantime }}
+findtime = {{ fail2ban_findtime }}
+maxretry = {{ fail2ban_maxretry }}
+banaction = {{ fail2ban_banaction }}
+{% if fail2ban_banaction == 'ufw' %}
+banaction_allports = ufw
+{% endif %}
+ignoreip = {{ fail2ban_ignoreip | join(' ') }}
+
+[sshd]
+enabled  = {{ 'true' if fail2ban_enable_sshd else 'false' }}
+port     = {{ ssh_port }}
+filter   = sshd
+maxretry = {{ fail2ban_sshd_maxretry }}
+bantime  = {{ fail2ban_sshd_bantime }}
+
+{% if fail2ban_enable_recidive | bool %}
+[recidive]
+enabled  = true
+filter   = recidive
+logpath  = /var/log/fail2ban.log
+action   = %(banaction)s[name=recidive, bantime={{ fail2ban_recidive_bantime }}, port="any", protocol=all]
+maxretry = {{ fail2ban_recidive_maxretry }}
+findtime = {{ fail2ban_recidive_findtime }}
+bantime  = {{ fail2ban_recidive_bantime }}
+{% endif %}

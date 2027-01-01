@@ -1,5 +1,2 @@
 ---
-- name: Restart fail2ban
-  ansible.builtin.systemd:
-    name: fail2ban
-    state: restarted
+# Handlers reserved for package/base layer.
