@@ -1,0 +1,20 @@
+---
+# Copy to localhost.yml when you run: ansible-playbook ... --limit local
+#
+# inventory name = localhost  →  this file
+# inventory name = edge-01  →  host_vars/edge-01.yml (+ entry under servers: in hosts.yml)
+
+system_hostname: atlas
+# Optional FQDN (hostnamectl uses FQDN when set):
+# system_hostname_fqdn: atlas.home.arpa
+
+# Strongly recommended: SSH only from your home/static IP:
+# ufw_ssh_restrict_networks:
+#   - 203.0.113.50/32
+# fail2ban_ignoreip:
+#   - 127.0.0.1/8
+#   - ::1
+#   - 203.0.113.50/32
+
+node_exporter_public_networks:
+  - 10.0.0.0/8

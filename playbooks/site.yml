@@ -23,6 +23,10 @@
     - role: dns
       tags: [dns, network]
 
+    - role: hostname
+      when: system_hostname | default('') | trim | length > 0
+      tags: [hostname]
+
     - role: packages_base
       tags: [packages]
 
@@ -33,6 +37,10 @@
     - role: sysctl_hardening
       when: sysctl_hardening_enabled | bool
       tags: [sysctl, hardening]
+
+    - role: security_baseline
+      when: security_baseline_enabled | bool
+      tags: [security, hardening]
 
     - role: admin_user
       tags: [user, ssh]
@@ -51,6 +59,10 @@
     - role: firewall
       when: ufw_enabled | bool
       tags: [firewall, ufw]
+
+    - role: fail2ban
+      when: fail2ban_enable_sshd | bool
+      tags: [fail2ban, security]
 
     - role: dotfiles
       when: dotfiles_install | bool

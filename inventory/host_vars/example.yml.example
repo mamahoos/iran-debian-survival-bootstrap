@@ -1,8 +1,19 @@
 ---
-# Copy to inventory/host_vars/<hostname>.yml and adjust.
+# Copy to inventory/host_vars/<name>.yml where <name> matches hosts.yml (under servers:).
 
 ansible_host: 203.0.113.10
 ansible_user: root
+
+system_hostname: edge-01
+system_hostname_fqdn: edge-01.internal
+
+ufw_ssh_restrict_networks:
+  - 203.0.113.50/32
+
+fail2ban_ignoreip:
+  - 127.0.0.1/8
+  - ::1
+  - 203.0.113.50/32
 
 node_exporter_public_networks:
   - 10.0.0.0/8
