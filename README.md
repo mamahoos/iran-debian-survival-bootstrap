@@ -7,7 +7,7 @@ This repo exists for the moment **international internet is fully cut** (or alre
 
 Ansible bootstrap: Arvan APT (DEB822), domestic DNS, SSH hardening, UFW, fail2ban, Docker with `docker.arvancloud.ir`, `node_exporter`, optional restic, and **dot-files** (`make install-standard`).
 
-**Docs:** [START](docs/START.md) · [Getting started](docs/GETTING_STARTED.md) · [CONFIG](docs/CONFIG.md) · [Vault](docs/VAULT.md) · `VERSION` (`./scripts/release.sh patch`)
+**Docs:** [START](docs/START.md) · [Getting started](docs/GETTING_STARTED.md) · [CONFIG](docs/CONFIG.md) · [Vault](docs/VAULT.md) · [Latest release](https://github.com/mamahoos/iran-debian-survival-bootstrap/releases/latest) (offline tarball)
 
 ## Who this is for / not for
 
