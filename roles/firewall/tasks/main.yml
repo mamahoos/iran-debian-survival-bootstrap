@@ -19,7 +19,7 @@
 - name: Enable UFW logging
   when: ufw_logging | bool
   community.general.ufw:
-    logging: 'on'
+    logging: "on"
   notify: Reload ufw
 
 - name: Allow SSH from trusted networks only

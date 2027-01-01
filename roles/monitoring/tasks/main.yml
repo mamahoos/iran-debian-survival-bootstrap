@@ -18,14 +18,12 @@
     mode: "0755"
 
 - name: Configure prometheus-node-exporter
-  ansible.builtin.copy:
+  ansible.builtin.template:
+    src: prometheus-node-exporter.defaults.j2
     dest: /etc/default/prometheus-node-exporter
     owner: root
     group: root
     mode: "0644"
-    content: |
-      # {{ ansible_managed }}
-      ARGS="--web.listen-address={{ node_exporter_effective_listen }}{% if node_exporter_textfile_dir | length > 0 %} --collector.textfile.directory={{ node_exporter_textfile_dir }}{% endif %}"
   notify: Restart prometheus-node-exporter
 
 - name: Enable and start prometheus-node-exporter

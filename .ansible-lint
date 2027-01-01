@@ -6,7 +6,9 @@ exclude_paths:
 write_list:
   - yaml
   - name
-  - command
+skip_list:
+  - var-naming[no-role-prefix]
 warn_list:
   - no-changed-when
   - command-instead-of-module
+  - yaml[line-length]

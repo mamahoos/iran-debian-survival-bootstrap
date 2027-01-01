@@ -36,6 +36,6 @@
     group: root
     mode: "0440"
     validate: "visudo -cf %s"
-    content: |
+    content: |-
       # Ansible bootstrap: passwordless sudo for primary admin during automation.
       {{ bootstrap_admin_user }} ALL=(ALL) NOPASSWD:ALL

@@ -5,7 +5,6 @@ on:
   push:
     branches: [main]
   pull_request:
-
 jobs:
   ansible:
     runs-on: ubuntu-latest
@@ -14,10 +13,20 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install Ansible tooling
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ansible tooling (single Python env)
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ansible ansible-lint
+          python -m pip install --upgrade pip
+          pip install "ansible-core>=2.16,<2.20" "ansible-lint>=24.10,<26"
+
+      - name: Cache Ansible collections
+        uses: actions/cache@v4
+        with:
+          path: collections
+          key: collections-${{ hashFiles('requirements.yml') }}
 
       - name: Install collections
         run: ansible-galaxy collection install -r requirements.yml -p ./collections
@@ -27,8 +36,12 @@ jobs:
           ver="$(tr -d '[:space:]' < VERSION)"
           [[ "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
 
-      - name: Syntax check
-        run: make syntax
+      - name: Syntax check (site + verify)
+        run: |
+          make syntax
+          ANSIBLE_COLLECTIONS_PATH="$PWD/collections" ansible-playbook playbooks/verify.yml --syntax-check
 
       - name: ansible-lint
+        env:
+          ANSIBLE_COLLECTIONS_PATH: ${{ github.workspace }}/collections
         run: make lint

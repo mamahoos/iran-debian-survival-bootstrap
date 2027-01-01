@@ -17,6 +17,10 @@ jobs:
         with:
           submodules: recursive
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Verify tag matches VERSION file
         run: |
           tag="${GITHUB_REF_NAME#v}"
@@ -31,13 +35,26 @@ jobs:
           chmod +x scripts/build-release-tarball.sh
           ./scripts/build-release-tarball.sh
 
-      - name: Create GitHub Release
+      - name: Run CI checks before release
+        run: |
+          pip install "ansible-core>=2.16,<2.20" "ansible-lint>=24.10,<26"
+          ansible-galaxy collection install -r requirements.yml -p ./collections
+          make syntax
+
+      - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
+        run: |-
           ver="$(tr -d '[:space:]' < VERSION)"
+          tag="v${ver}"
           asset="personal-debian-bootstrap-${ver}.tar.gz"
-          gh release create "v${ver}" \
-            --title "v${ver}" \
-            --notes-file CHANGELOG.md \
-            "$asset"
+          notes="$(mktemp)"
+          awk '/^## \[/{if(p)exit;p=1}p' CHANGELOG.md > "$notes"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$asset" --clobber
+          else
+            gh release create "$tag" \
+              --title "$tag" \
+              --notes-file "$notes" \
+              "$asset"
+          fi

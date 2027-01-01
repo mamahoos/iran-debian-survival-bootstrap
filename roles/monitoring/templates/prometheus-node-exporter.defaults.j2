@@ -1,0 +1,2 @@
+# {{ ansible_managed }}
+ARGS="--web.listen-address={{ node_exporter_effective_listen }}{% if node_exporter_textfile_dir | length > 0 %} --collector.textfile.directory={{ node_exporter_textfile_dir }}{% endif %}"
