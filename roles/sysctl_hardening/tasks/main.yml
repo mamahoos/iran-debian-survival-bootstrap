@@ -1,0 +1,13 @@
+---
+- name: Deploy sysctl hardening drop-in
+  ansible.builtin.template:
+    src: 99-hardening.conf.j2
+    dest: /etc/sysctl.d/99-ansible-hardening.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload sysctl
+
+- name: Apply sysctl
+  ansible.builtin.command: sysctl --system
+  changed_when: false
