@@ -1,4 +1,10 @@
-.PHONY: syntax lint collections converge-local verify
+.PHONY: syntax lint collections converge-local verify version release-tarball
+
+version:
+	@tr -d '[:space:]' < VERSION
+
+release-tarball:
+	./scripts/build-release-tarball.sh
 
 collections:
 	ansible-galaxy collection install -r requirements.yml -p ./collections

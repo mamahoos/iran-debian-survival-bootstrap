@@ -1,3 +1,4 @@
+personal-debian-bootstrap-*.tar.gz
 *.retry
 .vault_pass
 *.log
