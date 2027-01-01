@@ -21,6 +21,14 @@
     state: present
   loop: "{{ ssh_authorized_keys }}"
 
+- name: Authorize SSH public keys for root (break-glass)
+  when: ssh_authorize_root_keys | bool
+  ansible.posix.authorized_key:
+    user: root
+    key: "{{ item }}"
+    state: present
+  loop: "{{ ssh_authorized_keys }}"
+
 - name: Install sudoers drop-in (no password for sudo group)
   ansible.builtin.copy:
     dest: "/etc/sudoers.d/{{ bootstrap_admin_user }}-ansible"
