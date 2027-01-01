@@ -1,0 +1,28 @@
+---
+- name: Disable uncommon network protocols
+  ansible.builtin.copy:
+    dest: /etc/modprobe.d/ansible-hardening-blacklist.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # {{ ansible_managed }}
+      install dccp /bin/true
+      install sctp /bin/true
+      install rds /bin/true
+      install tipc /bin/true
+
+- name: Install AppArmor userspace
+  when: security_apparmor_enabled | bool
+  ansible.builtin.apt:
+    name:
+      - apparmor
+      - apparmor-utils
+    state: present
+
+- name: Enable AppArmor
+  when: security_apparmor_enabled | bool
+  ansible.builtin.systemd:
+    name: apparmor
+    enabled: true
+    state: started
