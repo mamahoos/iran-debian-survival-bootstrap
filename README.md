@@ -14,27 +14,9 @@ cd personal-debian-bootstrap
 ./bootstrap.sh
 ```
 
-If `apt update` fails with **403** against `deb.debian.org` before Ansible runs, point APT at Arvan once by hand, then re-run `./bootstrap.sh`:
+If `apt update` fails with **403**, `./bootstrap.sh` retries automatically; or run `./scripts/apply-arvan-apt-prebootstrap.sh bookworm` (use your codename).
 
-```bash
-sudo tee /etc/apt/sources.list.d/ansible-arvan-debian.sources >/dev/null <<'EOF'
-Types: deb
-URIs: https://mirror.arvancloud.ir/debian
-Suites: bookworm bookworm-updates
-Components: main contrib non-free non-free-firmware
-Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
-
-Types: deb
-URIs: https://mirror.arvancloud.ir/debian-security
-Suites: bookworm-security
-Components: main contrib non-free non-free-firmware
-Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
-EOF
-sudo rm -f /etc/apt/sources.list.d/debian.sources
-sudo apt update
-```
-
-Replace `bookworm` with your codename (`trixie`, etc.).
+Persian guide: [docs/README.fa.md](docs/README.fa.md). Offline deploy: `./scripts/sync-repo-to-server.sh user@host /path/on/server`.
 
 ## Run from your laptop over SSH
 
