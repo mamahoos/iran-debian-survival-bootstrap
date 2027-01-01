@@ -1,0 +1,7 @@
+---
+# Iran VPS — file-drop + survival-chat-pack
+system_hostname: survival
+
+ssh_port: 52222
+ssh_permit_root_login: "no"
+ssh_authorize_root_keys: false
