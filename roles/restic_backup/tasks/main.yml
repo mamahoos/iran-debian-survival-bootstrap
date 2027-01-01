@@ -1,0 +1,68 @@
+---
+- name: Require restic repository when backup is enabled
+  ansible.builtin.assert:
+    that:
+      - backup_restic_repository | default('') | trim | length > 0
+      - backup_restic_password | default('') | trim | length > 0
+    fail_msg: >-
+      Set backup_restic_repository and vault_restic_password (see 45-backup.yml
+      and docs/VAULT.fa.md) or keep backup_restic_enabled false.
+
+- name: Install restic
+  ansible.builtin.apt:
+    name: restic
+    state: present
+    update_cache: true
+
+- name: Ensure restic config directory
+  ansible.builtin.file:
+    path: "{{ backup_restic_password_file | dirname }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Install restic password file
+  ansible.builtin.copy:
+    dest: "{{ backup_restic_password_file }}"
+    owner: root
+    group: root
+    mode: "0600"
+    content: "{{ backup_restic_password }}\n"
+  no_log: true
+
+- name: Deploy restic environment file
+  ansible.builtin.template:
+    src: restic.env.j2
+    dest: /etc/restic/restic.env
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+
+- name: Deploy backup script
+  ansible.builtin.template:
+    src: restic-backup.sh.j2
+    dest: /usr/local/lib/restic-backup.sh
+    owner: root
+    group: root
+    mode: "0750"
+
+- name: Install systemd units for restic backup
+  ansible.builtin.template:
+    src: "{{ item.src }}"
+    dest: "/etc/systemd/system/{{ item.dest }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - { src: restic-backup.service.j2, dest: restic-backup.service }
+    - { src: restic-backup.timer.j2, dest: restic-backup.timer }
+  notify: Reload systemd
+
+- name: Enable restic backup timer
+  ansible.builtin.systemd:
+    name: restic-backup.timer
+    enabled: true
+    state: started
+    daemon_reload: true

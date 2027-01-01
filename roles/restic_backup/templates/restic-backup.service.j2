@@ -1,0 +1,10 @@
+[Unit]
+Description=Restic backup (personal-debian-bootstrap)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/restic-backup.sh
+Nice=10
+IOSchedulingClass=best-effort

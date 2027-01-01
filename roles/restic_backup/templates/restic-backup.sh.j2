@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# {{ ansible_managed }}
+set -a
+# shellcheck source=/dev/null
+source /etc/restic/restic.env
+set +a
+
+if ! restic snapshots >/dev/null 2>&1; then
+  restic init
+fi
+
+restic backup \
+{% for path in backup_restic_paths %}
+  {{ path }} \
+{% endfor %}
+{% for pattern in backup_restic_exclude %}
+  --exclude '{{ pattern }}' \
+{% endfor %}
+  --tag ansible-bootstrap
+
+restic forget \
+  --keep-daily {{ backup_restic_keep_daily }} \
+  --keep-weekly {{ backup_restic_keep_weekly }} \
+  --prune

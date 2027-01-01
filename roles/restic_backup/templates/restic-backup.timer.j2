@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily restic backup timer
+
+[Timer]
+OnCalendar={{ backup_restic_timer_on_calendar }}
+Persistent=true
+RandomizedDelaySec=30m
+
+[Install]
+WantedBy=timers.target
