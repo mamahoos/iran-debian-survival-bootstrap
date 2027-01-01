@@ -1,0 +1,18 @@
+# {{ ansible_managed }}
+confdir /etc/chrony/conf.d
+driftfile /var/lib/chrony/chrony.drift
+keyfile /etc/chrony/chrony.keys
+logdir /var/log/chrony
+maxupdateskew 100.0
+makestep 1.0 3
+rtcsync
+
+{% for server in chrony_ntp_servers %}
+server {{ server }} iburst
+{% endfor %}
+{% if chrony_ntp_pool | default('') | trim | length > 0 %}
+pool {{ chrony_ntp_pool }} iburst maxsources 4
+{% endif %}
+{% for cidr in chrony_allow_networks %}
+allow {{ cidr }}
+{% endfor %}
