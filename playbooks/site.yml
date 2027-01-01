@@ -26,6 +26,14 @@
     - role: packages_base
       tags: [packages]
 
+    - role: chrony
+      when: chrony_enabled | bool
+      tags: [chrony, time]
+
+    - role: sysctl_hardening
+      when: sysctl_hardening_enabled | bool
+      tags: [sysctl, hardening]
+
     - role: admin_user
       tags: [user, ssh]
 
