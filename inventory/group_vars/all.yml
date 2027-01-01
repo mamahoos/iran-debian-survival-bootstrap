@@ -10,6 +10,7 @@ ssh_authorized_keys:
   - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAnbfyLTCPhFvZD3R09oELrwaoKKUc0Dk1JgKmSMd9ul mamahoos-main"
 
 ssh_port: 22
+# Use "no" after first successful login as {{ bootstrap_admin_user }}.
 ssh_permit_root_login: "prohibit-password"
 ssh_password_authentication: false
 ssh_max_auth_tries: 3
@@ -93,6 +94,7 @@ docker_log_max_file: "3"
 # --- Monitoring ---------------------------------------------------------------
 node_exporter_enabled: true
 node_exporter_listen_address: "127.0.0.1:9100"
+node_exporter_textfile_dir: "/var/lib/prometheus/node-exporter"
 # When set, node_exporter binds on 0.0.0.0 and UFW allows these CIDRs to :9100.
 node_exporter_public_networks: []
 # Example:
