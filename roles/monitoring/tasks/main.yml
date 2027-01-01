@@ -1,0 +1,26 @@
+---
+- name: Determine node_exporter listen address
+  ansible.builtin.set_fact:
+    node_exporter_effective_listen: >-
+      {{
+        '0.0.0.0:9100'
+        if (node_exporter_public_networks | length > 0)
+        else node_exporter_listen_address
+      }}
+
+- name: Configure prometheus-node-exporter
+  ansible.builtin.copy:
+    dest: /etc/default/prometheus-node-exporter
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # {{ ansible_managed }}
+      ARGS="--web.listen-address={{ node_exporter_effective_listen }}"
+  notify: Restart prometheus-node-exporter
+
+- name: Enable and start prometheus-node-exporter
+  ansible.builtin.systemd:
+    name: prometheus-node-exporter
+    enabled: true
+    state: started

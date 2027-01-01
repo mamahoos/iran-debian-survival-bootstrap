@@ -1,0 +1,9 @@
+*.retry
+.vault_pass
+*.log
+.DS_Store
+__pycache__/
+.ansible/
+*.swp
+.env
+.env.*

@@ -1,0 +1,56 @@
+---
+- name: Install Debian archive keyring
+  ansible.builtin.apt:
+    name: debian-archive-keyring
+    state: present
+    update_cache: false
+  register: apt_keyring
+  failed_when: false
+
+- name: Refresh apt cache (pre-mirror)
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: apt_keyring is succeeded
+
+- name: Deploy Arvan APT sources (DEB822)
+  ansible.builtin.template:
+    src: debian.sources.j2
+    dest: /etc/apt/sources.list.d/ansible-arvan-debian.sources
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Disable legacy default sources.list entries
+  ansible.builtin.copy:
+    dest: /etc/apt/sources.list
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # Managed by Ansible (personal-debian-bootstrap). See ansible-arvan-debian.sources.
+
+- name: Backup stock debian.sources when present
+  ansible.builtin.stat:
+    path: /etc/apt/sources.list.d/debian.sources
+  register: stock_debian_sources
+
+- name: Keep backup of debian.sources
+  when: stock_debian_sources.stat.exists
+  ansible.builtin.copy:
+    remote_src: true
+    src: /etc/apt/sources.list.d/debian.sources
+    dest: /etc/apt/sources.list.d/debian.sources.bak.ansible
+    force: false
+    mode: "0644"
+
+- name: Disable stock debian.sources
+  when: stock_debian_sources.stat.exists
+  ansible.builtin.file:
+    path: /etc/apt/sources.list.d/debian.sources
+    state: absent
+
+- name: apt update after mirror switch
+  ansible.builtin.apt:
+    update_cache: true
+    force_apt_get: true

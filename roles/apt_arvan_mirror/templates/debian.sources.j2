@@ -1,0 +1,14 @@
+# {{ ansible_managed }}
+# Arvan Cloud Debian mirror — domestic path, no deb.debian.org dependency.
+
+Types: deb
+URIs: https://{{ apt_mirror_host }}/debian
+Suites: {{ apt_suite_effective }} {{ apt_suite_effective }}-updates
+Components: {{ apt_components | join(' ') }}
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: https://{{ apt_mirror_host }}/debian-security
+Suites: {{ apt_suite_effective }}-security
+Components: {{ apt_components | join(' ') }}
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg

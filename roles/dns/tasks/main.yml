@@ -1,0 +1,27 @@
+---
+- name: Install systemd-resolved when missing
+  ansible.builtin.apt:
+    name: systemd-resolved
+    state: present
+
+- name: Configure global DNS servers (systemd-resolved)
+  ansible.builtin.template:
+    src: resolved.conf.j2
+    dest: /etc/systemd/resolved.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart systemd-resolved
+
+- name: Enable and start systemd-resolved
+  ansible.builtin.systemd:
+    name: systemd-resolved
+    enabled: true
+    state: started
+
+- name: Ensure /etc/resolv.conf points at systemd-resolved stub
+  ansible.builtin.file:
+    src: /run/systemd/resolve/stub-resolv.conf
+    dest: /etc/resolv.conf
+    state: link
+    force: true

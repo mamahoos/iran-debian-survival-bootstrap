@@ -1,0 +1,114 @@
+---
+# --- Identity -----------------------------------------------------------------
+bootstrap_admin_user: mamahoos
+bootstrap_admin_groups:
+  - sudo
+bootstrap_admin_shell: /bin/bash
+
+# Ed25519 key(s) for sudo-capable login (override in host_vars if needed).
+ssh_authorized_keys:
+  - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAnbfyLTCPhFvZD3R09oELrwaoKKUc0Dk1JgKmSMd9ul mamahoos-main"
+
+ssh_port: 22
+ssh_permit_root_login: "prohibit-password"
+ssh_password_authentication: false
+ssh_max_auth_tries: 3
+ssh_allow_users:
+  - "{{ bootstrap_admin_user }}"
+ssh_allow_tcp_forwarding: true
+
+# --- Iran / offline-first APT (Arvan) -----------------------------------------
+apt_use_arvan_mirror: true
+apt_mirror_host: mirror.arvancloud.ir
+# Optional override; empty = use ansible_distribution_release (bookworm, trixie, …)
+apt_debian_suite: ""
+apt_components:
+  - main
+  - contrib
+  - non-free
+  - non-free-firmware
+
+# --- DNS (works on national / domestic paths; no intl required) ----------------
+dns_servers:
+  - 185.97.115.42
+  - 185.97.115.43
+dns_search_domains: []
+
+# --- Locale / time ------------------------------------------------------------
+timezone: Asia/Tehran
+locale: en_US.UTF-8
+
+# --- Packages -----------------------------------------------------------------
+base_packages:
+  - acl
+  - apt-transport-https
+  - bash-completion
+  - bat
+  - ca-certificates
+  - curl
+  - debsums
+  - dnsutils
+  - fail2ban
+  - fd-find
+  - git
+  - gnupg
+  - htop
+  - jq
+  - less
+  - lsb-release
+  - man-db
+  - neovim
+  - prometheus-node-exporter
+  - python3
+  - python3-apt
+  - ripgrep
+  - rsync
+  - sudo
+  - tmux
+  - tree
+  - unattended-upgrades
+  - vim
+  - wget
+  - fzf
+
+# eza exists in newer Debian; on bookworm install is skipped unless you add a local .deb.
+optional_packages:
+  - btop
+  - eza
+
+# --- Docker (Debian packages + Iranian registry mirror) -------------------------
+docker_install: true
+docker_packages:
+  - docker.io
+  - docker-compose-plugin
+docker_registry_mirrors:
+  - https://docker.arvancloud.ir
+docker_log_max_size: 50m
+docker_log_max_file: "3"
+
+# --- Monitoring ---------------------------------------------------------------
+node_exporter_enabled: true
+node_exporter_listen_address: "127.0.0.1:9100"
+# When set, node_exporter binds on 0.0.0.0 and UFW allows these CIDRs to :9100.
+node_exporter_public_networks: []
+# Example:
+# node_exporter_public_networks:
+#   - 10.0.0.0/8
+
+# --- Firewall -----------------------------------------------------------------
+ufw_enabled: true
+ufw_default_incoming: deny
+ufw_default_outgoing: allow
+ufw_allowed_tcp_ports:
+  - "{{ ssh_port }}"
+# Extra CIDR-restricted rules: {port, proto, from}
+ufw_extra_rules: []
+
+# --- Dotfiles (submodule vendor/dot-files) ------------------------------------
+dotfiles_install: true
+dotfiles_submodule_path: "{{ playbook_dir }}/../vendor/dot-files"
+dotfiles_dest_on_target: "/home/{{ bootstrap_admin_user }}/src/dot-files"
+dotfiles_profile: standard
+
+# --- fail2ban -----------------------------------------------------------------
+fail2ban_enable_sshd: true

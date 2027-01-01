@@ -1,0 +1,49 @@
+---
+- name: Personal Debian server bootstrap (Iran / mirror-first)
+  hosts: all
+  gather_facts: true
+  become: true
+
+  pre_tasks:
+    - name: Require Debian
+      ansible.builtin.assert:
+        that:
+          - ansible_os_family == "Debian"
+        fail_msg: This playbook targets Debian only.
+
+    - name: Set effective Debian suite
+      ansible.builtin.set_fact:
+        apt_suite_effective: "{{ apt_debian_suite | default('') | trim or ansible_distribution_release }}"
+
+  roles:
+    - role: apt_arvan_mirror
+      when: apt_use_arvan_mirror | bool
+      tags: [apt, mirror]
+
+    - role: dns
+      tags: [dns, network]
+
+    - role: packages_base
+      tags: [packages]
+
+    - role: admin_user
+      tags: [user, ssh]
+
+    - role: ssh_hardening
+      tags: [ssh, hardening]
+
+    - role: docker
+      when: docker_install | bool
+      tags: [docker]
+
+    - role: monitoring
+      when: node_exporter_enabled | bool
+      tags: [monitoring, prometheus]
+
+    - role: firewall
+      when: ufw_enabled | bool
+      tags: [firewall, ufw]
+
+    - role: dotfiles
+      when: dotfiles_install | bool
+      tags: [dotfiles]

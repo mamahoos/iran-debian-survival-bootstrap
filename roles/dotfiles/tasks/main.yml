@@ -1,0 +1,60 @@
+---
+- name: Ensure dotfiles destination parent exists
+  ansible.builtin.file:
+    path: "{{ dotfiles_dest_on_target | dirname }}"
+    state: directory
+    owner: "{{ bootstrap_admin_user }}"
+    group: "{{ bootstrap_admin_user }}"
+    mode: "0755"
+
+- name: Sync dot-files submodule to target (remote playbook run)
+  when: ansible_connection != 'local'
+  ansible.posix.synchronize:
+    src: "{{ dotfiles_submodule_path }}/"
+    dest: "{{ dotfiles_dest_on_target }}/"
+    delete: false
+    rsync_opts:
+      - "--omit-dir-times"
+  delegate_to: localhost
+  become: false
+
+- name: Use local submodule checkout on target (ansible_connection=local)
+  when: ansible_connection == 'local'
+  ansible.builtin.stat:
+    path: "{{ dotfiles_submodule_path }}/install.sh"
+  register: local_dotfiles
+
+- name: Link / copy path for local connection
+  when:
+    - ansible_connection == 'local'
+    - local_dotfiles.stat.exists
+  ansible.builtin.file:
+    src: "{{ dotfiles_submodule_path }}"
+    dest: "{{ dotfiles_dest_on_target }}"
+    state: link
+    force: true
+    owner: "{{ bootstrap_admin_user }}"
+    group: "{{ bootstrap_admin_user }}"
+
+- name: Fail when dot-files submodule is missing
+  ansible.builtin.stat:
+    path: "{{ dotfiles_dest_on_target }}/install.sh"
+  register: dotfiles_install_script
+
+- name: Abort if install.sh not present
+  ansible.builtin.fail:
+    msg: >-
+      dot-files not available. From repo root run:
+      git submodule update --init --recursive
+  when: not dotfiles_install_script.stat.exists
+
+- name: Install dotfiles (standard server profile)
+  become: true
+  become_user: "{{ bootstrap_admin_user }}"
+  ansible.builtin.command:
+    cmd: make install-standard
+    chdir: "{{ dotfiles_dest_on_target }}"
+  environment:
+    HOME: "/home/{{ bootstrap_admin_user }}"
+  register: dotfiles_make
+  changed_when: dotfiles_make.rc == 0

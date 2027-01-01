@@ -1,0 +1,33 @@
+---
+- name: Ensure admin group exists
+  ansible.builtin.group:
+    name: "{{ item }}"
+    state: present
+  loop: "{{ bootstrap_admin_groups }}"
+
+- name: Create admin user
+  ansible.builtin.user:
+    name: "{{ bootstrap_admin_user }}"
+    shell: "{{ bootstrap_admin_shell }}"
+    groups: "{{ bootstrap_admin_groups }}"
+    append: true
+    create_home: true
+    state: present
+
+- name: Authorize SSH public keys for admin
+  ansible.posix.authorized_key:
+    user: "{{ bootstrap_admin_user }}"
+    key: "{{ item }}"
+    state: present
+  loop: "{{ ssh_authorized_keys }}"
+
+- name: Install sudoers drop-in (no password for sudo group)
+  ansible.builtin.copy:
+    dest: "/etc/sudoers.d/{{ bootstrap_admin_user }}-ansible"
+    owner: root
+    group: root
+    mode: "0440"
+    validate: "visudo -cf %s"
+    content: |
+      # Ansible bootstrap: passwordless sudo for primary admin during automation.
+      {{ bootstrap_admin_user }} ALL=(ALL) NOPASSWD:ALL

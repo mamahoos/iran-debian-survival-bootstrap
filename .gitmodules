@@ -1,0 +1,3 @@
+[submodule "vendor/dot-files"]
+	path = vendor/dot-files
+	url = https://github.com/mamahoos/dot-files.git
