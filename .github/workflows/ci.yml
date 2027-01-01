@@ -22,6 +22,11 @@ jobs:
       - name: Install collections
         run: ansible-galaxy collection install -r requirements.yml -p ./collections
 
+      - name: Validate VERSION format
+        run: |
+          ver="$(tr -d '[:space:]' < VERSION)"
+          [[ "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+
       - name: Syntax check
         run: make syntax
 

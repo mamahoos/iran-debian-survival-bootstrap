@@ -1,0 +1,43 @@
+---
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Verify tag matches VERSION file
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          ver="$(tr -d '[:space:]' < VERSION)"
+          if [ "$tag" != "$ver" ]; then
+            echo "Tag v$tag does not match VERSION ($ver)" >&2
+            exit 1
+          fi
+
+      - name: Build tarball package
+        run: |
+          chmod +x scripts/build-release-tarball.sh
+          ./scripts/build-release-tarball.sh
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver="$(tr -d '[:space:]' < VERSION)"
+          asset="personal-debian-bootstrap-${ver}.tar.gz"
+          gh release create "v${ver}" \
+            --title "v${ver}" \
+            --notes-file CHANGELOG.md \
+            "$asset"
