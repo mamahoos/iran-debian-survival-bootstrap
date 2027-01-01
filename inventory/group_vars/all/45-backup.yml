@@ -1,0 +1,21 @@
+---
+# Restic — مقصد S3-compatible داخلی (آروان، …). رمز: vault_restic_password در 98-secrets.yml
+backup_restic_enabled: false
+backup_restic_repository: ""
+# از vault می‌آید؛ خالی = backup غیرفعال بماند
+backup_restic_password: "{{ vault_restic_password | default('') }}"
+backup_restic_password_file: /root/.config/restic/password
+backup_restic_paths:
+  - /etc
+  - /home
+  - /root
+backup_restic_exclude:
+  - /home/*/.cache
+  - /var/cache
+backup_restic_keep_daily: 7
+backup_restic_keep_weekly: 4
+backup_restic_timer_on_calendar: daily
+# مثال S3 داخلی: s3:https://s3.ir-thr-at1.arvanstorage.ir/my-bucket/restic
+backup_restic_extra_env: {}
+#  AWS_ACCESS_KEY_ID: from-vault-or-separate-var
+#  AWS_SECRET_ACCESS_KEY: from-vault

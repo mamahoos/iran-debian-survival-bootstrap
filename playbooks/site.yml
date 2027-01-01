@@ -65,6 +65,13 @@
       when: fail2ban_enable_sshd | bool
       tags: [fail2ban, security]
 
+    - role: restic_backup
+      when:
+        - backup_restic_enabled | bool
+        - backup_restic_password | default('') | trim | length > 0
+        - backup_restic_repository | default('') | trim | length > 0
+      tags: [backup, restic]
+
     - role: dotfiles
       when: dotfiles_install | bool
       tags: [dotfiles]

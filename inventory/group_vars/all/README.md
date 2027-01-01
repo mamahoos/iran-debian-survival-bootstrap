@@ -10,6 +10,8 @@ Ansible همهٔ فایل‌های این پوشه را با هم merge می‌�
 | `25-dns.yml` | شبکه | `dns` |
 | `30-locale-time.yml` | زمان | `chrony`, `time` |
 | `40-packages.yml` | نصب‌کردنی | `packages` |
+| `45-backup.yml` | بکاپ restic | `backup`, `restic` |
+| `98-secrets.yml.example` | Vault (رمزها) | — |
 | `50-docker.yml` | Docker | `docker` |
 | `60-firewall.yml` | فایروال | `firewall`, `ufw` |
 | `70-fail2ban.yml` | امنیت | `fail2ban` |

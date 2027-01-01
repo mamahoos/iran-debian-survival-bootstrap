@@ -21,5 +21,6 @@
 | `firewall`, `ufw` | UFW |
 | `fail2ban` | fail2ban |
 | `dotfiles` | dot-files |
+| `backup`, `restic` | restic timer |
 
 مثال: فقط Docker و میرور — `ansible-playbook playbooks/site.yml --limit local --tags docker,apt,mirror`
