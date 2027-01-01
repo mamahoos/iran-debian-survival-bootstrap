@@ -6,6 +6,8 @@ PasswordAuthentication {{ 'yes' if ssh_password_authentication else 'no' }}
 KbdInteractiveAuthentication no
 ChallengeResponseAuthentication no
 PubkeyAuthentication yes
+AuthenticationMethods publickey
+PermitEmptyPasswords no
 UsePAM yes
 X11Forwarding no
 AllowAgentForwarding no
