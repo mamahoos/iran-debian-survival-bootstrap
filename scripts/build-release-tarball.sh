@@ -8,7 +8,7 @@ version="$(tr -d '[:space:]' < VERSION)"
 name="iran-debian-survival-bootstrap-${version}"
 
 git submodule update --init --recursive
-"${ROOT}/scripts/ensure-ansible-collections.sh"
+BUNDLE_FOR_OFFLINE=1 "${ROOT}/scripts/ensure-ansible-collections.sh"
 
 tmpdir="$(mktemp -d)"
 trap 'rm -rf "$tmpdir"' EXIT

@@ -13,7 +13,7 @@ REMOTE_DIR="$2"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 git -C "$ROOT" submodule update --init --recursive
-"${ROOT}/scripts/ensure-ansible-collections.sh"
+BUNDLE_FOR_OFFLINE=1 "${ROOT}/scripts/ensure-ansible-collections.sh"
 
 rsync -avz --delete \
   --exclude .git \

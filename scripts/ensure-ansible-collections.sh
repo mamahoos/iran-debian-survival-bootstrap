@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Install ansible.posix + community.general without galaxy.ansible.com when possible.
+# Set BUNDLE_FOR_OFFLINE=1 (release tarball / sync) to always vendor under ./collections.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -16,36 +17,43 @@ system_collections_ready() {
     && [[ -d /usr/share/ansible/collections/ansible_collections/community/general ]]
 }
 
-if collection_ready || system_collections_ready; then
-  echo "Ansible collections ready (./collections or Debian packages)"
+if collection_ready; then
+  echo "Ansible collections ready under ${COLLECTIONS_DIR}"
   exit 0
 fi
 
-echo "==> Ansible collections (domestic APT deb packages first, then bundled tree)"
+if system_collections_ready && [[ "${BUNDLE_FOR_OFFLINE:-0}" != "1" ]]; then
+  echo "Ansible collections ready (Debian packages under /usr/share/ansible)"
+  exit 0
+fi
 
-if command -v apt-get >/dev/null 2>&1; then
+echo "==> Ansible collections (domestic APT deb packages first, then vendor ./collections)"
+
+if [[ "${BUNDLE_FOR_OFFLINE:-0}" != "1" ]] && command -v apt-get >/dev/null 2>&1; then
   sudo apt-get install -y --no-install-recommends \
     ansible-collection-ansible-posix \
     ansible-collection-community-general \
     2>/dev/null || true
 fi
 
-if collection_ready || system_collections_ready; then
+if collection_ready; then
   exit 0
 fi
 
-# Laptop / CI: vendor into ./collections (needs galaxy.ansible.com or pre-populated tree).
-if command -v ansible-galaxy >/dev/null 2>&1 && [[ -f "${REQUIREMENTS}" ]]; then
-  mkdir -p "${COLLECTIONS_DIR}"
-  if ansible-galaxy collection install -r "${REQUIREMENTS}" -p "${COLLECTIONS_DIR}"; then
-    collection_ready && exit 0
-  fi
+if system_collections_ready && [[ "${BUNDLE_FOR_OFFLINE:-0}" != "1" ]]; then
+  exit 0
 fi
 
-if ! collection_ready && ! system_collections_ready; then
-  echo "ERROR: ansible.posix and community.general are required." >&2
-  echo "On the server (intl cut): ensure APT packages ansible-collection-ansible-posix and" >&2
-  echo "ansible-collection-community-general install from your Arvan mirror, or sync/rsync a" >&2
-  echo "repo tree that already contains ./collections (make collections on a connected machine)." >&2
-  exit 1
+if command -v ansible-galaxy >/dev/null 2>&1 && [[ -f "${REQUIREMENTS}" ]]; then
+  mkdir -p "${COLLECTIONS_DIR}"
+  ansible-galaxy collection install -r "${REQUIREMENTS}" -p "${COLLECTIONS_DIR}" --force
 fi
+
+if collection_ready; then
+  exit 0
+fi
+
+echo "ERROR: ansible.posix and community.general are required." >&2
+echo "On the server (intl cut): install ansible-collection-* from Arvan APT, or use a" >&2
+echo "release tarball / rsync tree that includes ./collections." >&2
+exit 1

@@ -32,6 +32,7 @@ jobs:
 
       - name: Build tarball package
         run: |
+          pip install "ansible-core>=2.16,<2.20"
           chmod +x scripts/build-release-tarball.sh scripts/ensure-ansible-collections.sh
           ./scripts/build-release-tarball.sh
 
