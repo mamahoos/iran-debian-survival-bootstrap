@@ -1,5 +1,7 @@
 # راهنمای تنظیمات (config-friendly)
 
+شروع سریع: [START.fa.md](START.fa.md) · رازها: [VAULT.fa.md](VAULT.fa.md)
+
 ## سه جا برای ویرایش
 
 | کجا | چه چیزی |

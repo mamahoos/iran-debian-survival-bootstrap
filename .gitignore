@@ -1,4 +1,5 @@
 personal-debian-bootstrap-*.tar.gz
+inventory/group_vars/all/98-secrets.yml
 *.retry
 .vault_pass
 *.log

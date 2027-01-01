@@ -1,5 +1,5 @@
 ---
-# کاربر ادمین و کلیدهای SSH (عمومی — روی هر سرور یکسان)
+# کاربر ادمین — برای production کلیدها را به 98-secrets.yml (vault) منتقل کن (docs/VAULT.fa.md)
 bootstrap_admin_user: mamahoos
 bootstrap_admin_groups:
   - sudo
