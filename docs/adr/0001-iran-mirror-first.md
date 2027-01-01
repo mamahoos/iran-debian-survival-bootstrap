@@ -6,6 +6,8 @@ Accepted
 
 ## Context
 
+This repository targets **Debian servers in Iran**, not hosts outside the country. It is optimized for **total loss of international internet** while domestic infrastructure remains.
+
 Debian default mirrors and Docker Hub often return HTTP 403 from Iranian egress. National internet may remove international routes entirely while domestic CDNs remain.
 
 ## Decision

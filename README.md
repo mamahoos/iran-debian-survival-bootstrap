@@ -1,24 +1,37 @@
-# personal-debian-bootstrap
+# Iran Debian Survival Bootstrap
 
-Ansible playbook for a **personal Debian server** in Iran: domestic APT mirrors (Arvan), DNS, SSH hardening, UFW, Docker (with `docker.arvancloud.ir`), `node_exporter`, and **dot-files** (`make install-standard`).
+> **For Debian servers physically in Iran only.**  
+> **Not** for VPS/dedicated hosts outside Iran, and **not** a generic “personal Debian” playbook for the open internet.
 
-Designed for **international connectivity dying** while **domestic mirrors** stay up.
+This repo exists for the moment **international internet is fully cut** (or already unusable: 403/timeouts on `deb.debian.org`, Docker Hub, foreign NTP, etc.) while **domestic paths**—APT mirrors, DNS, Iranian Docker registries—still work.
+
+Ansible bootstrap: Arvan APT (DEB822), domestic DNS, SSH hardening, UFW, fail2ban, Docker with `docker.arvancloud.ir`, `node_exporter`, optional restic, and **dot-files** (`make install-standard`).
 
 **Docs:** [START](docs/START.md) · [Getting started](docs/GETTING_STARTED.md) · [CONFIG](docs/CONFIG.md) · [Vault](docs/VAULT.md) · `VERSION` (`./scripts/release.sh patch`)
 
+## Who this is for / not for
+
+| | |
+| --- | --- |
+| **Yes** | Your Debian box **in Iran**; you plan to operate through **domestic mirrors and DNS** when intl routes are gone. |
+| **No** | Overseas servers “close to users in Iran” — use normal Debian mirrors and your region’s infra instead. |
+| **No** | Greenfield installs that still have reliable **international** egress; you do not need Arvan-first defaults. |
+
+Design thread: [ADR 0001 — Iran mirror-first](docs/adr/0001-iran-mirror-first.md).
+
 ## Quick start (on the server)
 
-Fresh Debian (Bookworm / Trixie), SSH as `root` or a sudo user:
+Fresh Debian (Bookworm / Trixie) **in Iran**, SSH as `root` or a sudo user:
 
 ```bash
-git clone --recurse-submodules git@github.com:mamahoos/personal-debian-bootstrap.git
-cd personal-debian-bootstrap
+git clone --recurse-submodules git@github.com:mamahoos/iran-debian-survival-bootstrap.git
+cd iran-debian-survival-bootstrap
 ./bootstrap.sh
 ```
 
 If `apt update` fails with **403**, `./bootstrap.sh` retries automatically; or run `./scripts/apply-arvan-apt-prebootstrap.sh bookworm` (use your codename).
 
-Offline deploy: `./scripts/sync-repo-to-server.sh user@host /path/on/server`.
+When GitHub is unreachable from the server, sync from a machine that still has access: `./scripts/sync-repo-to-server.sh user@host /path/on/server`.
 
 ## Run from your laptop over SSH
 
@@ -34,7 +47,7 @@ The `dotfiles` role **rsyncs** `vendor/dot-files` from your laptop to the server
 | Area | Behavior |
 | --- | --- |
 | APT | `https://mirror.arvancloud.ir/debian` + `debian-security` (DEB822) |
-| DNS | `185.97.115.42/43` via `systemd-resolved` (override in `group_vars/all.yml`) |
+| DNS | `185.97.115.42/43` via `systemd-resolved` (override in `group_vars`) |
 | User | `mamahoos` + your SSH public key + passwordless sudo (automation); tighten later if you want |
 | SSH | key-only, `AllowUsers`, modern ciphers, optional TCP forwarding |
 | Packages | `tree`, `fzf`, `tmux`, `nvim`, `vim`, `bat`, `rg`, `fd`, `htop`, `fail2ban`, … |

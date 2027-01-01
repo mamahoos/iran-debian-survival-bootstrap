@@ -30,7 +30,7 @@ Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 EOF
 
 sudo tee /etc/apt/sources.list >/dev/null <<'EOF'
-# Managed by personal-debian-bootstrap (pre-bootstrap). See ansible-arvan-debian.sources.
+# Managed by iran-debian-survival-bootstrap (pre-bootstrap). See ansible-arvan-debian.sources.
 EOF
 
 sudo rm -f /etc/apt/sources.list.d/debian.sources

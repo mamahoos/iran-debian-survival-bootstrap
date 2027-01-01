@@ -1,6 +1,6 @@
 ---
 # Tags = categories (see playbooks/README.md). Partial run: --tags docker,packages
-- name: Personal Debian server bootstrap (Iran / mirror-first)
+- name: Iran Debian survival bootstrap (intl-cutoff / domestic mirrors only)
   hosts: all
   gather_facts: true
   become: true

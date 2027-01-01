@@ -28,7 +28,7 @@
     group: root
     mode: "0644"
     content: |
-      # Managed by Ansible (personal-debian-bootstrap). See ansible-arvan-debian.sources.
+      # Managed by Ansible (iran-debian-survival-bootstrap). See ansible-arvan-debian.sources.
 
 - name: Backup stock debian.sources when present
   ansible.builtin.stat:

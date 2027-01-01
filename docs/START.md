@@ -1,5 +1,7 @@
 # Critical server start (5–15 minutes)
 
+**Iran-hosted Debian only** — checklist for surviving **full international internet cutoff** (domestic mirrors/DNS). Not for overseas servers.
+
 Complete this checklist first, then see [CONFIG.md](CONFIG.md) for details.
 
 ## Before bootstrap
@@ -20,7 +22,7 @@ cp inventory/host_vars/localhost.yml.example inventory/host_vars/localhost.yml
 ## Run
 
 ```bash
-cd personal-debian-bootstrap
+cd iran-debian-survival-bootstrap
 ./bootstrap.sh
 make verify
 ```
@@ -73,4 +75,4 @@ sudo apt update
 
 `VERSION` and GitHub Releases — install from archive:
 
-`personal-debian-bootstrap-X.Y.Z.tar.gz` from [Releases](https://github.com/mamahoos/personal-debian-bootstrap/releases).
+`iran-debian-survival-bootstrap-X.Y.Z.tar.gz` from [Releases](https://github.com/mamahoos/iran-debian-survival-bootstrap/releases).
