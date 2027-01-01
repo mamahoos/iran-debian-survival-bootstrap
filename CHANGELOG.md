@@ -4,12 +4,15 @@ All notable changes to this project are documented here. Version follows [VERSIO
 
 ## [Unreleased]
 
+## [1.2.0] - 2027-01-01
+
 ### Changed
 
-- Offline bootstrap: no `.git` required; collections via Debian packages or bundled `./collections`; tarball/sync include collections; `ensure-*` helper scripts.
-- Branding: **Iran Debian Survival Bootstrap** — repo `iran-debian-survival-bootstrap`; docs stress **Iran-only** and **full intl-cutoff** scope (not for overseas servers).
-- Documentation: English only (`docs/*.md`); removed `*.fa.md` files.
-- Release tarball prefix: `iran-debian-survival-bootstrap-*.tar.gz`.
+- **Iran Debian Survival Bootstrap** — repo `iran-debian-survival-bootstrap`; docs stress **Iran-only** hosts and **full international internet cutoff** (not for overseas servers).
+- Offline bootstrap: no `.git` on server; Ansible collections from Debian packages or bundled `./collections`; release tarball and `sync-repo-to-server.sh` ship collections; `ensure-*` helper scripts.
+- Release artifacts: `iran-debian-survival-bootstrap-*.tar.gz`; release workflow syntax-checks the unpacked tarball.
+- Pinned Ansible collection versions in `requirements.yml`.
+- Documentation English-only (`docs/*.md`).
 
 ## [1.1.0] - 2026-01-01
 

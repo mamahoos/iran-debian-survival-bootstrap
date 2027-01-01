@@ -2,6 +2,8 @@
 
 Quick links: [START.md](START.md) · [VAULT.md](VAULT.md) · [GETTING_STARTED.md](GETTING_STARTED.md)
 
+**Intl-cutoff:** get the repo onto the server via `scripts/sync-repo-to-server.sh` or a [GitHub Release](https://github.com/mamahoos/iran-debian-survival-bootstrap/releases) tarball (includes `collections/` and `vendor/dot-files`). Then `./bootstrap.sh` on the server — no GitHub or `ansible-galaxy` required when Debian collection packages or bundled `./collections` are present.
+
 ## Three places to edit
 
 | Where | What |

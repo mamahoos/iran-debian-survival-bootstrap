@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Bump VERSION, commit, tag vX.Y.Z, push (triggers GitHub Release workflow).
+# Bump VERSION, commit, tag vX.Y.Z, push main + tag (triggers GitHub Release workflow).
+# Update CHANGELOG [Unreleased] → dated section before running.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -26,5 +27,7 @@ git commit -m "chore: release v${next}"
 
 git tag -a "v${next}" -m "Release v${next}"
 
-echo "Created v${next}. Push with:"
-echo "  git push origin main && git push origin v${next}"
+git push origin main
+git push origin "v${next}"
+
+echo "Released v${next} — GitHub Release workflow will attach the tarball."

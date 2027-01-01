@@ -10,7 +10,7 @@ release-tarball:
 	./scripts/build-release-tarball.sh
 
 collections:
-	ansible-galaxy collection install -r requirements.yml -p ./collections
+	./scripts/ensure-ansible-collections.sh
 
 syntax:
 	ansible-playbook playbooks/site.yml --syntax-check

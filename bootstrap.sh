@@ -24,24 +24,12 @@ if require_cmd apt-get; then
   fi
   sudo apt-get install -y --no-install-recommends \
     ansible \
-    ansible-collection-ansible-posix \
-    ansible-collection-community-general \
     ca-certificates \
     git \
     python3 \
     python3-apt \
     rsync \
-    sudo || {
-    echo "Some packages missing from mirror — retrying minimal ansible set" >&2
-    sudo apt-get install -y --no-install-recommends \
-      ansible \
-      ca-certificates \
-      git \
-      python3 \
-      python3-apt \
-      rsync \
-      sudo
-  }
+    sudo
 fi
 
 if [[ " $* " == *" --skip-tags "* ]] && [[ " $* " == *" dotfiles "* ]]; then
