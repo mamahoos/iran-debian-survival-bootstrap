@@ -4,6 +4,14 @@ All notable changes to this project are documented here. Version follows [VERSIO
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-01-01
+
+### Added
+
+- `docs/START.fa.md` — critical bootstrap checklist.
+- Restic backup role (`45-backup.yml`, tags `backup`/`restic`).
+- Ansible Vault flow (`docs/VAULT.fa.md`, `98-secrets.yml.example`, `vault-init.sh`).
+
 ## [1.0.1] - 2026-01-01
 
 ### Fixed
