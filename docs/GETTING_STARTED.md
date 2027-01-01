@@ -1,6 +1,8 @@
-# Personal Debian server (Iran / domestic-first)
+# Getting started — Iran only, intl-cutoff survival
 
-This repo bootstraps Debian for **loss of international internet**: Arvan APT mirrors, domestic DNS, hardened SSH, UFW, fail2ban, Docker with Iranian registry mirrors, `node_exporter`, and dot-files (`make install-standard`).
+**Scope:** Debian servers **inside Iran**, built to stay operable when **international internet is fully cut** (or already broken for foreign mirrors). Do **not** use this playbook on servers **outside Iran**.
+
+This repo bootstraps for that scenario: Arvan APT mirrors, domestic DNS, hardened SSH, UFW, fail2ban, Docker with Iranian registry mirrors, `node_exporter`, and dot-files (`make install-standard`).
 
 ## Hostname
 
@@ -31,8 +33,8 @@ Defaults live under `inventory/group_vars/all/`:
 ## On the server
 
 ```bash
-git clone --recurse-submodules git@github.com:mamahoos/personal-debian-bootstrap.git
-cd personal-debian-bootstrap
+git clone --recurse-submodules git@github.com:mamahoos/iran-debian-survival-bootstrap.git
+cd iran-debian-survival-bootstrap
 ./bootstrap.sh
 ```
 
@@ -46,16 +48,24 @@ sudo apt update
 
 ## Without GitHub (domestic network only)
 
-From your laptop:
+From a laptop that still has access (clone + `make collections` once, or rely on vendored `./collections`):
 
 ```bash
-./scripts/sync-repo-to-server.sh mamahoos@SERVER /home/mamahoos/src/personal-debian-bootstrap
+./scripts/sync-repo-to-server.sh mamahoos@SERVER /home/mamahoos/src/iran-debian-survival-bootstrap
 ```
 
-On the server:
+On the server (no `git` / `.git` required; APT collections from Arvan mirror):
 
 ```bash
-cd ~/src/personal-debian-bootstrap && ./bootstrap.sh
+cd ~/src/iran-debian-survival-bootstrap && ./bootstrap.sh
+```
+
+Release tarballs include `vendor/dot-files` and `./collections` when built with `make release-tarball` on a connected machine.
+
+Minimal converge without dot-files:
+
+```bash
+./bootstrap.sh --skip-tags dotfiles
 ```
 
 ## Monitoring

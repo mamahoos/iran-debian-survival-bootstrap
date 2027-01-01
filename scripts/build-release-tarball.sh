@@ -5,16 +5,16 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 version="$(tr -d '[:space:]' < VERSION)"
-name="personal-debian-bootstrap-${version}"
+name="iran-debian-survival-bootstrap-${version}"
 
 git submodule update --init --recursive
+"${ROOT}/scripts/ensure-ansible-collections.sh"
 
 tmpdir="$(mktemp -d)"
 trap 'rm -rf "$tmpdir"' EXIT
 
 rsync -a \
   --exclude .git \
-  --exclude collections \
   "$ROOT/" "$tmpdir/$name/"
 
 tar -C "$tmpdir" -czf "${ROOT}/${name}.tar.gz" "$name"

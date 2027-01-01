@@ -32,14 +32,17 @@ jobs:
 
       - name: Build tarball package
         run: |
-          chmod +x scripts/build-release-tarball.sh
+          chmod +x scripts/build-release-tarball.sh scripts/ensure-ansible-collections.sh
           ./scripts/build-release-tarball.sh
 
-      - name: Run CI checks before release
+      - name: Run CI checks on release artifact (offline install path)
         run: |
           pip install "ansible-core>=2.16,<2.20" "ansible-lint>=24.10,<26"
-          ansible-galaxy collection install -r requirements.yml -p ./collections
-          make syntax
+          ver="$(tr -d '[:space:]' < VERSION)"
+          asset="iran-debian-survival-bootstrap-${ver}.tar.gz"
+          tar -xzf "$asset"
+          cd "iran-debian-survival-bootstrap-${ver}"
+          ansible-playbook playbooks/site.yml --syntax-check
 
       - name: Create or update GitHub Release
         env:
@@ -47,7 +50,7 @@ jobs:
         run: |-
           ver="$(tr -d '[:space:]' < VERSION)"
           tag="v${ver}"
-          asset="personal-debian-bootstrap-${ver}.tar.gz"
+          asset="iran-debian-survival-bootstrap-${ver}.tar.gz"
           notes="$(mktemp)"
           awk '/^## \[/{if(p)exit;p=1}p' CHANGELOG.md > "$notes"
           if gh release view "$tag" >/dev/null 2>&1; then

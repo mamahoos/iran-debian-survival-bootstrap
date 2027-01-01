@@ -4,7 +4,7 @@ set -euo pipefail
 
 if [[ $# -lt 2 ]]; then
   echo "Usage: $0 <ssh-user@host> <remote-path>" >&2
-  echo "Example: $0 root@203.0.113.10 /root/personal-debian-bootstrap" >&2
+  echo "Example: $0 root@203.0.113.10 /root/iran-debian-survival-bootstrap" >&2
   exit 1
 fi
 
@@ -13,10 +13,10 @@ REMOTE_DIR="$2"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 git -C "$ROOT" submodule update --init --recursive
+"${ROOT}/scripts/ensure-ansible-collections.sh"
 
 rsync -avz --delete \
   --exclude .git \
-  --exclude collections \
   "$ROOT/" "$TARGET:$REMOTE_DIR/"
 
 echo "On server: cd $REMOTE_DIR && ./bootstrap.sh"
