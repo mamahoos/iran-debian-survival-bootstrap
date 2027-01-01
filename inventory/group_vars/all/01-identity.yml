@@ -1,0 +1,13 @@
+---
+# کاربر ادمین و کلیدهای SSH (عمومی — روی هر سرور یکسان)
+bootstrap_admin_user: mamahoos
+bootstrap_admin_groups:
+  - sudo
+bootstrap_admin_shell: /bin/bash
+
+ssh_authorized_keys:
+  - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAnbfyLTCPhFvZD3R09oELrwaoKKUc0Dk1JgKmSMd9ul mamahoos-main"
+
+# نام میزبان را در host_vars بگذار، نه اینجا — نمونه: host_vars/localhost.yml
+system_hostname: ""
+system_hostname_fqdn: ""

@@ -1,0 +1,8 @@
+---
+timezone: Asia/Tehran
+locale: en_US.UTF-8
+
+chrony_enabled: true
+chrony_ntp_servers: []
+chrony_ntp_pool: ""
+chrony_allow_networks: []

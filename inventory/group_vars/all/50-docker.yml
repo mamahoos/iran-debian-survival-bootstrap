@@ -1,0 +1,13 @@
+---
+docker_install: true
+docker_packages:
+  - docker.io
+  - docker-compose-plugin
+docker_registry_mirrors:
+  - https://docker.arvancloud.ir
+  - https://docker.kernel.ir
+  - https://docker.iranserver.com
+  - https://docker-mirror.liara.ir
+  - https://focker.ir
+docker_log_max_size: 50m
+docker_log_max_file: "3"

@@ -1,0 +1,5 @@
+---
+dotfiles_install: true
+dotfiles_submodule_path: "{{ playbook_dir }}/../vendor/dot-files"
+dotfiles_dest_on_target: "/home/{{ bootstrap_admin_user }}/src/dot-files"
+dotfiles_profile: standard

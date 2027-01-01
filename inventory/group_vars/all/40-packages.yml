@@ -1,0 +1,51 @@
+---
+# ضروری — بدون این‌ها bootstrap نمی‌چسبد
+packages_essential:
+  - acl
+  - apt-transport-https
+  - ca-certificates
+  - curl
+  - git
+  - gnupg
+  - jq
+  - less
+  - lsb-release
+  - make
+  - man-db
+  - openssl
+  - python3
+  - python3-apt
+  - rsync
+  - sudo
+  - wget
+  - unattended-upgrades
+  - needrestart
+
+# ابزارهای روزمره (نصب‌کردنی — قابل خاموش کردن با حذف از لیست)
+packages_cli_tools:
+  - bash-completion
+  - bat
+  - debsums
+  - dnsutils
+  - fd-find
+  - fzf
+  - htop
+  - neovim
+  - ripgrep
+  - tmux
+  - tree
+  - vim
+
+# عملیات و مانیتور
+packages_ops:
+  - prometheus-node-exporter
+
+# اختیاری — روی bookworm بعضی‌ها نیستند (best-effort)
+packages_optional:
+  - btop
+  - eza
+  - qemu-guest-agent
+  - shellcheck
+
+base_packages: "{{ packages_essential + packages_cli_tools + packages_ops }}"
+optional_packages: "{{ packages_optional }}"

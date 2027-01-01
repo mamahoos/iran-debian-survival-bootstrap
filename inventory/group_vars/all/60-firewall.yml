@@ -1,0 +1,9 @@
+---
+ufw_enabled: true
+ufw_default_incoming: deny
+ufw_default_outgoing: allow
+ufw_ssh_restrict_networks: []
+ufw_ssh_use_limit: true
+ufw_logging: true
+ufw_extra_tcp_ports: []
+ufw_extra_rules: []

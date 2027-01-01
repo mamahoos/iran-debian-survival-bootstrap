@@ -1,0 +1,8 @@
+---
+# نقش Ansible هنوز ندارد — فقط یادآور / TODO شفاف
+# وقتی پیاده شد، فایل جدا (مثلاً 55-nginx.yml) اضافه می‌شود.
+
+features_enable_nginx: false
+features_enable_certbot: false
+features_enable_postgresql: false
+features_enable_redis: false

@@ -1,0 +1,9 @@
+---
+apt_use_arvan_mirror: true
+apt_mirror_host: mirror.arvancloud.ir
+apt_debian_suite: ""
+apt_components:
+  - main
+  - contrib
+  - non-free
+  - non-free-firmware

@@ -1,0 +1,5 @@
+---
+dns_servers:
+  - 185.97.115.42
+  - 185.97.115.43
+dns_search_domains: []
