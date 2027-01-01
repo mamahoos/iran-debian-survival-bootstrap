@@ -57,6 +57,7 @@ base_packages:
   - jq
   - less
   - lsb-release
+  - make
   - man-db
   - neovim
   - prometheus-node-exporter
@@ -76,6 +77,8 @@ base_packages:
 optional_packages:
   - btop
   - eza
+  - qemu-guest-agent
+  - shellcheck
 
 # --- Docker (Debian packages + Iranian registry mirror) -------------------------
 docker_install: true
