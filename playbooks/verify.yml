@@ -1,0 +1,42 @@
+---
+- name: Post-bootstrap verification (Iran / domestic paths)
+  hosts: all
+  gather_facts: true
+  become: false
+
+  tasks:
+    - name: APT uses Arvan mirror
+      when: apt_use_arvan_mirror | default(true) | bool
+      ansible.builtin.command: grep -r mirror.arvancloud.ir /etc/apt/sources.list /etc/apt/sources.list.d
+      register: apt_mirror_grep
+      changed_when: false
+      failed_when: apt_mirror_grep.rc != 0
+
+    - name: Docker daemon has registry mirrors
+      when: docker_install | default(true) | bool
+      ansible.builtin.slurp:
+        src: /etc/docker/daemon.json
+      register: docker_daemon
+      become: true
+
+    - name: Assert registry-mirrors configured
+      when: docker_install | default(true) | bool
+      ansible.builtin.assert:
+        that:
+          - ((docker_daemon.content | b64decode | from_json)['registry-mirrors'] | length) > 0
+        fail_msg: daemon.json has no registry-mirrors
+
+    - name: node_exporter reachable locally
+      when: node_exporter_enabled | default(true) | bool
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:9100/metrics"
+        return_content: false
+        status_code: 200
+      register: metrics
+      failed_when: false
+
+    - name: Report node_exporter status
+      ansible.builtin.debug:
+        msg: >-
+          node_exporter HTTP {{ metrics.status | default('unreachable') }}
+      when: node_exporter_enabled | default(true) | bool
