@@ -6,7 +6,7 @@
       - backup_restic_password | default('') | trim | length > 0
     fail_msg: >-
       Set backup_restic_repository and vault_restic_password (see 45-backup.yml
-      and docs/VAULT.fa.md) or keep backup_restic_enabled false.
+      and docs/VAULT.md) or keep backup_restic_enabled false.
 
 - name: Install restic
   ansible.builtin.apt:

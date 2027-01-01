@@ -1,5 +1,5 @@
 ---
-# کاربر ادمین — برای production کلیدها را به 98-secrets.yml (vault) منتقل کن (docs/VAULT.fa.md)
+# Admin user — move keys to encrypted 98-secrets.yml in production (docs/VAULT.md)
 bootstrap_admin_user: mamahoos
 bootstrap_admin_groups:
   - sudo
@@ -8,6 +8,6 @@ bootstrap_admin_shell: /bin/bash
 ssh_authorized_keys:
   - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAnbfyLTCPhFvZD3R09oELrwaoKKUc0Dk1JgKmSMd9ul mamahoos-main"
 
-# نام میزبان را در host_vars بگذار، نه اینجا — نمونه: host_vars/localhost.yml
+# Hostname goes in host_vars — example: host_vars/localhost.yml
 system_hostname: ""
 system_hostname_fqdn: ""

@@ -4,7 +4,7 @@ Ansible playbook for a **personal Debian server** in Iran: domestic APT mirrors 
 
 Designed for **international connectivity dying** while **domestic mirrors** stay up.
 
-**Start here:** [docs/START.fa.md](docs/START.fa.md) · [CONFIG](docs/CONFIG.fa.md) · [Vault](docs/VAULT.fa.md) · Version: `VERSION` (`./scripts/release.sh patch`)
+**Docs:** [START](docs/START.md) · [Getting started](docs/GETTING_STARTED.md) · [CONFIG](docs/CONFIG.md) · [Vault](docs/VAULT.md) · `VERSION` (`./scripts/release.sh patch`)
 
 ## Quick start (on the server)
 
@@ -18,7 +18,7 @@ cd personal-debian-bootstrap
 
 If `apt update` fails with **403**, `./bootstrap.sh` retries automatically; or run `./scripts/apply-arvan-apt-prebootstrap.sh bookworm` (use your codename).
 
-Persian guide: [docs/README.fa.md](docs/README.fa.md). Offline deploy: `./scripts/sync-repo-to-server.sh user@host /path/on/server`.
+Offline deploy: `./scripts/sync-repo-to-server.sh user@host /path/on/server`.
 
 ## Run from your laptop over SSH
 
@@ -45,13 +45,13 @@ The `dotfiles` role **rsyncs** `vendor/dot-files` from your laptop to the server
 
 ## Configuration
 
-Edit `inventory/group_vars/all.yml`:
+Edit files under `inventory/group_vars/all/` (see [inventory/group_vars/all/README.md](inventory/group_vars/all/README.md)):
 
-- `ssh_authorized_keys` — additional keys
-- `node_exporter_public_networks` — e.g. `10.0.0.0/8` so Prometheus can scrape `:9100`
-- `dns_servers` — if Arvan DNS changes on the national network
-- `docker_registry_mirrors` — add more Iranian registries if needed
-- `optional_packages` — `eza` may be missing on Bookworm; install a local `.deb` or use Trixie
+- `01-identity.yml` / Vault — SSH keys
+- `90-monitoring.yml` — `node_exporter_public_networks` for Prometheus `:9100`
+- `25-dns.yml` — DNS if your domestic resolvers change
+- `50-docker.yml` — extra registry mirrors
+- `40-packages.yml` — `optional_packages` (`eza` may be missing on Bookworm)
 
 Tagged runs:
 

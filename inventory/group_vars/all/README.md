@@ -1,29 +1,29 @@
-# تنظیمات سرور (دسته‌بندی)
+# Server variables (by category)
 
-Ansible همهٔ فایل‌های این پوشه را با هم merge می‌کند. **فقط سرورهای خاص** → `inventory/host_vars/<نام-host>.yml`.
+Ansible merges every file in this directory. **Per-server overrides** → `inventory/host_vars/<host>.yml`.
 
-| فایل | دسته | نقش Ansible / تگ |
+| File | Category | Ansible tags |
 | --- | --- | --- |
-| `01-identity.yml` | ضروری | کاربر، کلید SSH |
+| `01-identity.yml` | Essentials | user, SSH keys |
 | `10-ssh.yml` | SSH | `ssh`, `hardening` |
-| `20-apt-mirror.yml` | میرور | `apt`, `mirror` |
-| `25-dns.yml` | شبکه | `dns` |
-| `30-locale-time.yml` | زمان | `chrony`, `time` |
-| `40-packages.yml` | نصب‌کردنی | `packages` |
-| `45-backup.yml` | بکاپ restic | `backup`, `restic` |
-| `98-secrets.yml.example` | Vault (رمزها) | — |
+| `20-apt-mirror.yml` | Mirror | `apt`, `mirror` |
+| `25-dns.yml` | Network | `dns` |
+| `30-locale-time.yml` | Time | `chrony`, `time` |
+| `40-packages.yml` | Packages | `packages` |
+| `45-backup.yml` | Restic backup | `backup`, `restic` |
+| `98-secrets.yml.example` | Vault template | — |
 | `50-docker.yml` | Docker | `docker` |
-| `60-firewall.yml` | فایروال | `firewall`, `ufw` |
-| `70-fail2ban.yml` | امنیت | `fail2ban` |
-| `80-security.yml` | سخت‌سازی | `sysctl`, `security` |
-| `90-monitoring.yml` | مانیتور | `monitoring` |
-| `95-dotfiles.yml` | dotfiles | `dotfiles` |
+| `60-firewall.yml` | Firewall | `firewall`, `ufw` |
+| `70-fail2ban.yml` | fail2ban | `fail2ban` |
+| `80-security.yml` | Hardening | `sysctl`, `security` |
+| `90-monitoring.yml` | Monitoring | `monitoring` |
+| `95-dotfiles.yml` | Dotfiles | `dotfiles` |
 
-## اجرای فقط یک دسته
+## Run one category
 
 ```bash
 ansible-playbook playbooks/site.yml --limit local --tags docker
 ansible-playbook playbooks/site.yml --limit local --tags packages,ssh
 ```
 
-راهنمای فارسی کامل: [docs/CONFIG.fa.md](../../docs/CONFIG.fa.md).
+Full guide: [docs/CONFIG.md](../../../docs/CONFIG.md).

@@ -1,15 +1,15 @@
 # host_vars
 
-یک فایل به ازای هر سرور در inventory:
+One file per inventory host:
 
-| Host در `hosts.yml` | فایل |
+| Host in `hosts.yml` | File |
 | --- | --- |
 | `localhost` | `localhost.yml` |
 | `edge-01` | `edge-01.yml` |
 
-نمونه‌ها: `localhost.yml.example`, `example.yml.example`.
+Examples: `localhost.yml.example`, `example.yml.example`.
 
-حداقل توصیه‌شده برای هر سرور واقعی:
+Minimum recommended for a real server:
 
 ```yaml
 system_hostname: my-server

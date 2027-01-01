@@ -1,5 +1,5 @@
 ---
-# ضروری — بدون این‌ها bootstrap نمی‌چسبد
+# Essential — required for bootstrap
 packages_essential:
   - acl
   - apt-transport-https
@@ -21,7 +21,7 @@ packages_essential:
   - unattended-upgrades
   - needrestart
 
-# ابزارهای روزمره (نصب‌کردنی — قابل خاموش کردن با حذف از لیست)
+# Daily CLI tools — remove what you do not want
 packages_cli_tools:
   - bash-completion
   - bat
@@ -36,11 +36,11 @@ packages_cli_tools:
   - tree
   - vim
 
-# عملیات و مانیتور
+# Ops and monitoring packages
 packages_ops:
   - prometheus-node-exporter
 
-# اختیاری — روی bookworm بعضی‌ها نیستند (best-effort)
+# Optional — may be missing on Bookworm (best-effort)
 packages_optional:
   - btop
   - eza

@@ -1,26 +1,26 @@
 # Playbooks
 
-| فایل | کار |
+| File | Purpose |
 | --- | --- |
-| `site.yml` | converge کامل |
-| `verify.yml` | چک بعد از نصب |
+| `site.yml` | Full converge |
+| `verify.yml` | Post-install checks |
 
-## تگ‌ها (دسته‌ها)
+## Tags (layers)
 
-| تگ | محتوا |
+| Tag | Content |
 | --- | --- |
-| `mirror`, `apt` | میرور APT |
+| `mirror`, `apt` | APT mirror |
 | `dns`, `network` | DNS |
-| `hostname` | نام میزبان |
-| `packages` | پکیج‌ها |
-| `time`, `chrony` | زمان |
-| `sysctl`, `hardening`, `security` | سخت‌سازی |
-| `user`, `ssh` | کاربر و SSH |
+| `hostname` | System hostname |
+| `packages` | OS packages |
+| `time`, `chrony` | Time sync |
+| `sysctl`, `hardening`, `security` | Hardening |
+| `user`, `ssh` | Admin user and SSH |
 | `docker` | Docker |
 | `monitoring`, `prometheus` | node_exporter |
 | `firewall`, `ufw` | UFW |
 | `fail2ban` | fail2ban |
 | `dotfiles` | dot-files |
-| `backup`, `restic` | restic timer |
+| `backup`, `restic` | Restic timer |
 
-مثال: فقط Docker و میرور — `ansible-playbook playbooks/site.yml --limit local --tags docker,apt,mirror`
+Example: Docker and mirror only — `ansible-playbook playbooks/site.yml --limit local --tags docker,apt,mirror`
