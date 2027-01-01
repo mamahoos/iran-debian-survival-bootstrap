@@ -22,21 +22,27 @@ fi
 echo "==> Submodules (dot-files)"
 git submodule update --init --recursive
 
-echo "==> Bootstrap packages (ansible, git, rsync)"
+echo "==> APT (retry with Arvan mirror on failure)"
 if require_cmd apt-get; then
-  sudo apt-get update || true
+  if ! sudo apt-get update; then
+    echo "apt update failed — switching to Arvan mirror via scripts/apply-arvan-apt-prebootstrap.sh"
+    "${ROOT}/scripts/apply-arvan-apt-prebootstrap.sh"
+    sudo apt-get update
+  fi
   sudo apt-get install -y --no-install-recommends \
     ansible \
-  ca-certificates \
-  git \
-  python3 \
-  python3-apt \
-  rsync \
-  sudo
+    ca-certificates \
+    git \
+    python3 \
+    python3-apt \
+    rsync \
+    sudo
 fi
 
-echo "==> Ansible collections"
-ansible-galaxy collection install -r requirements.yml -p "${ROOT}/collections"
+echo "==> Ansible collections (best-effort; Debian ansible package often suffices)"
+ansible-galaxy collection install -r requirements.yml -p "${ROOT}/collections" || true
+
+export ANSIBLE_COLLECTIONS_PATH="${ROOT}/collections:${ANSIBLE_COLLECTIONS_PATH:-}"
 
 echo "==> Converge (local connection)"
 ansible-playbook playbooks/site.yml --limit local "$@"
